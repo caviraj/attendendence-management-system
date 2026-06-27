@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiService {
-  private baseUrl = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : '/api';
+  private baseUrl = window.location.hostname === 'localhost' ? 'http://localhost:8000/api' : 'https://attendendence-management-system.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 
