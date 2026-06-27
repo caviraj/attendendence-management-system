@@ -1,0 +1,62 @@
+<div class="min-h-screen flex flex-col md:flex-row items-center justify-center bg-slate-900 p-4 relative overflow-hidden">
+  
+  <!-- Mill Animation Area -->
+  <div class="md:mr-16 mb-8 md:mb-0 flex flex-col items-center">
+    <div class="mill-animation-container">
+      <div class="cotton-feed"></div>
+      <div class="thread-line"></div>
+      <div class="bobbin">
+        <div class="thread-wrapper"></div>
+      </div>
+      <div class="machine-base"></div>
+    </div>
+    <h2 class="text-brand-primary text-xl font-bold mt-8 tracking-widest uppercase text-center drop-shadow-md">Spinning Mill</h2>
+    <p class="text-slate-400 text-sm mt-2 text-center">Quality Cotton Yarn Production</p>
+  </div>
+
+  <div class="bg-slate-800/90 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700 relative z-10">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-white mb-2">Employee Portal</h1>
+      <p class="text-slate-400">Sign in to your account</p>
+    </div>
+    
+    <div *ngIf="errorMessage" class="bg-red-500/10 border border-red-500 text-red-500 text-sm rounded-lg p-4 mb-6">
+      {{ errorMessage }}
+    </div>
+
+    <form class="space-y-6" (ngSubmit)="onLogin()">
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-2">Username</label>
+        <input 
+          type="text" 
+          name="username"
+          [(ngModel)]="username"
+          required
+          class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition-all"
+          placeholder="Md, Harichandran, etc."
+        >
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+        <input 
+          type="password" 
+          name="password"
+          [(ngModel)]="password"
+          required
+          class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition-all"
+          placeholder="••••••••"
+        >
+      </div>
+      
+      <button 
+        type="submit" 
+        [disabled]="loading"
+        class="w-full bg-brand-primary hover:bg-blue-600 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition-colors shadow-lg shadow-brand-primary/30 flex items-center justify-center"
+      >
+        <span *ngIf="!loading">Sign In</span>
+        <span *ngIf="loading" class="animate-pulse">Authenticating...</span>
+      </button>
+    </form>
+  </div>
+</div>

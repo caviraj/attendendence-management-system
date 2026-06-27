@@ -1,0 +1,80 @@
+<div class="p-8">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-slate-800">Employee Management</h2>
+    <button *ngIf="currentUserRole === 'MD / Admin'" (click)="showAddForm = !showAddForm" class="bg-brand-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-sm flex items-center space-x-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      <span>{{ showAddForm ? 'Cancel' : 'Add Employee' }}</span>
+    </button>
+  </div>
+
+  <div *ngIf="showAddForm" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+    <h3 class="text-lg font-bold text-slate-800 mb-4">Add New Worker (OE Sider / Fitter)</h3>
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4" (ngSubmit)="addEmployee()">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+        <input type="text" name="name" [(ngModel)]="newEmp.name" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+        <select name="role" [(ngModel)]="newEmp.role" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+          <option value="OE Sider">OE Sider</option>
+          <option value="Ideal Fitter">Ideal Fitter</option>
+          <option value="Supervisor">Supervisor</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Shift Assignment</label>
+        <select name="shift" [(ngModel)]="newEmp.shift" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+          <option value="Day Shift">Day Shift</option>
+          <option value="Night Shift">Night Shift</option>
+        </select>
+      </div>
+      <div class="md:col-span-2 mt-2">
+        <button type="submit" [disabled]="!newEmp.name || isAdding" class="bg-brand-secondary hover:bg-emerald-600 text-white font-medium py-2 px-6 rounded-lg transition-colors w-full md:w-auto">
+          <span *ngIf="!isAdding">Save to Database</span>
+          <span *ngIf="isAdding">Saving...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+  
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <table class="w-full text-left">
+      <thead class="bg-slate-50 border-b border-slate-200">
+        <tr>
+          <th class="px-6 py-4 text-sm font-medium text-slate-500 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-4 text-sm font-medium text-slate-500 uppercase tracking-wider">Role</th>
+          <th class="px-6 py-4 text-sm font-medium text-slate-500 uppercase tracking-wider">Shift</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr *ngIf="loading">
+          <td colspan="3" class="px-6 py-8 text-center text-slate-500">Loading employees...</td>
+        </tr>
+        <tr *ngIf="!loading && employees.length === 0">
+          <td colspan="3" class="px-6 py-8 text-center text-slate-500">No employees found.</td>
+        </tr>
+        <tr *ngFor="let emp of employees" class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4 font-medium text-slate-900">{{ emp.name }}</td>
+          <td class="px-6 py-4">
+            <span class="px-2 py-1 bg-brand-primary/10 text-brand-primary rounded-md text-xs font-bold uppercase">{{ emp.role }}</span>
+          </td>
+          <td class="px-6 py-4">
+            <select 
+              *ngIf="(currentUserRole === 'Supervisor' || currentUserRole === 'MD / Admin') && emp.role !== 'Supervisor'"
+              [ngModel]="emp.shift" 
+              (ngModelChange)="changeShift(emp.id, $event)"
+              class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded focus:ring-brand-primary focus:border-brand-primary block w-full p-2"
+            >
+              <option value="Day Shift">Day Shift</option>
+              <option value="Night Shift">Night Shift</option>
+            </select>
+            <span *ngIf="!(currentUserRole === 'Supervisor' || currentUserRole === 'MD / Admin') || emp.role === 'Supervisor'" class="text-slate-600">
+              {{ emp.shift }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

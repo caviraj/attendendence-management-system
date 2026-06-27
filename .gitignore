@@ -1,0 +1,38 @@
+# Virtual environments
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+ENV/
+env/
+
+# Sensitive configuration files
+backend/.env
+.env
+
+# Node modules and Angular build outputs
+angular-frontend/node_modules/
+angular-frontend/dist/
+angular-frontend/.angular/
+node_modules/
+dist/
+
+# Python cache and testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.htmlcov/
+htmlcov/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+Thumbs.db
+ehthumbs.db
+Desktop.ini

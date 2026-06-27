@@ -1,0 +1,115 @@
+.mill-animation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  position: relative;
+  width: 150px;
+}
+
+.bobbin {
+  width: 24px;
+  height: 90px;
+  background: #d4a373; /* Wood color */
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset -3px 0 5px rgba(0,0,0,0.3);
+}
+
+.bobbin::before, .bobbin::after {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 12px;
+  background: #8b5a2b; /* Darker wood for ends */
+  border-radius: 3px;
+  left: -10px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.bobbin::before { top: 0; }
+.bobbin::after { bottom: 0; }
+
+.thread-wrapper {
+  position: absolute;
+  top: 16px;
+  width: 36px;
+  height: 58px;
+  background: repeating-linear-gradient(
+    15deg,
+    #ffffff,
+    #ffffff 4px,
+    #f1f5f9 4px,
+    #f1f5f9 8px
+  );
+  border-radius: 6px;
+  z-index: 3;
+  left: -6px;
+  animation: wind-thread 0.8s linear infinite;
+  box-shadow: inset 3px 0 6px rgba(0,0,0,0.3), inset -3px 0 6px rgba(0,0,0,0.3);
+}
+
+.cotton-feed {
+  position: absolute;
+  width: 80px;
+  height: 30px;
+  background: radial-gradient(circle, #ffffff 40%, transparent 70%);
+  border-radius: 50%;
+  left: -90px;
+  top: 40px;
+  filter: blur(4px);
+  animation: feed-cotton 2s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+.thread-line {
+  position: absolute;
+  width: 90px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  left: -80px;
+  top: 55px;
+  z-index: 1;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  animation: thread-vibrate 0.1s linear infinite;
+}
+
+.machine-base {
+  position: absolute;
+  bottom: 5px;
+  width: 140px;
+  height: 15px;
+  background: #475569;
+  border-radius: 8px;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.1);
+}
+
+.machine-base::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 20px;
+  background: #334155;
+  bottom: 15px;
+  left: 55px;
+  border-radius: 4px 4px 0 0;
+}
+
+@keyframes wind-thread {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 50px; }
+}
+
+@keyframes feed-cotton {
+  0% { transform: translateX(-5px) scale(1.05); opacity: 0.9; }
+  50% { transform: translateX(5px) scale(0.95); opacity: 0.6; }
+  100% { transform: translateX(-5px) scale(1.05); opacity: 0.9; }
+}
+
+@keyframes thread-vibrate {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}

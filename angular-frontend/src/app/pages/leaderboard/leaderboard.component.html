@@ -1,0 +1,108 @@
+<div class="min-h-screen bg-slate-900 font-sans p-4 md:p-10 relative overflow-hidden text-white">
+  
+  <!-- Background Effects -->
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-yellow-500/10 rounded-full blur-[150px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 mb-6 shadow-[0_0_30px_rgba(234,179,8,0.3)]">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+      </div>
+      <h2 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 tracking-tight mb-4">Wall of Fame</h2>
+      <p class="text-slate-400 text-lg font-light max-w-2xl mx-auto">Celebrating our most dedicated team members based on total hours worked.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex justify-center mb-10">
+      <div class="bg-slate-800/80 backdrop-blur-md p-1 rounded-full border border-slate-700/50 inline-flex shadow-xl">
+        <button 
+          (click)="setPeriod('week')"
+          [class.bg-gradient-to-r]="period === 'week'"
+          [class.from-yellow-500]="period === 'week'"
+          [class.to-orange-500]="period === 'week'"
+          [class.text-white]="period === 'week'"
+          [class.text-slate-400]="period !== 'week'"
+          [class.hover:text-white]="period !== 'week'"
+          class="px-8 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300">
+          This Week
+        </button>
+        <button 
+          (click)="setPeriod('month')"
+          [class.bg-gradient-to-r]="period === 'month'"
+          [class.from-yellow-500]="period === 'month'"
+          [class.to-orange-500]="period === 'month'"
+          [class.text-white]="period === 'month'"
+          [class.text-slate-400]="period !== 'month'"
+          [class.hover:text-white]="period !== 'month'"
+          class="px-8 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300">
+          This Month
+        </button>
+        <button 
+          (click)="setPeriod('all')"
+          [class.bg-gradient-to-r]="period === 'all'"
+          [class.from-yellow-500]="period === 'all'"
+          [class.to-orange-500]="period === 'all'"
+          [class.text-white]="period === 'all'"
+          [class.text-slate-400]="period !== 'all'"
+          [class.hover:text-white]="period !== 'all'"
+          class="px-8 py-2.5 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300">
+          All Time
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="flex flex-col items-center justify-center py-20">
+      <div class="w-16 h-16 border-4 border-slate-700 border-t-yellow-500 rounded-full animate-spin mb-4"></div>
+      <p class="text-slate-400 font-medium animate-pulse">Calculating rankings...</p>
+    </div>
+
+    <!-- Leaderboard Container -->
+    <div *ngIf="!isLoading" class="space-y-4">
+      
+      <div *ngIf="leaderboard.length === 0" class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-12 text-center">
+        <svg class="w-16 h-16 mx-auto text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+        <h3 class="text-xl font-bold text-slate-300 mb-2">No records found</h3>
+        <p class="text-slate-500">There is no attendance data for the selected period.</p>
+      </div>
+
+      <!-- Rows -->
+      <div 
+        *ngFor="let emp of leaderboard; let i = index" 
+        class="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-4 flex items-center justify-between transform transition-all duration-300 hover:scale-[1.02] hover:bg-slate-700/50 group"
+        [ngClass]="{'border-yellow-500/50 shadow-[0_0_15px_rgba(234,179,8,0.2)] bg-gradient-to-r from-yellow-500/10 to-transparent': i === 0, 'border-slate-300/30': i === 1, 'border-orange-700/30': i === 2}"
+      >
+        
+        <div class="flex items-center space-x-6">
+          <!-- Rank Badge -->
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl font-black text-xl shadow-inner"
+            [ngClass]="{
+              'bg-gradient-to-br from-yellow-300 to-yellow-600 text-slate-900': i === 0,
+              'bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900': i === 1,
+              'bg-gradient-to-br from-orange-400 to-orange-700 text-white': i === 2,
+              'bg-slate-700 text-slate-400': i > 2
+            }"
+          >
+            #{{ emp.rank }}
+          </div>
+
+          <!-- Emp Info -->
+          <div>
+            <h4 class="text-xl font-bold text-white mb-1 group-hover:text-yellow-400 transition-colors">{{ emp.name }}</h4>
+            <p class="text-slate-400 text-sm">Emp ID: {{ emp.emp_id }}</p>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="text-right">
+          <p class="text-3xl font-black text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-yellow-400 group-hover:to-orange-500 transition-all">{{ emp.total_hours }}<span class="text-lg font-medium text-slate-500 ml-1 group-hover:text-orange-300">hrs</span></p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
